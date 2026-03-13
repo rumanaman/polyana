@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Сеть кафе Поляна</title>
+	
+	<link rel="stylesheet" href="libs/bootstrap-reboot.min.css">
+	<link rel="stylesheet" href="libs/bootstrap-grid.min.css">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12.1.2/swiper-bundle.min.css">
+	<link rel="stylesheet" href="css/style.css">
+	
+	<script src="https://cdn.jsdelivr.net/npm/swiper@12.1.2/swiper-bundle.min.js"></script>
+	<script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU" type="text/javascript"></script>
+	<script src="js/script.js" defer></script>
+	<script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js" defer></script>
+</head>
+<body>
+	<div id="preloader" class="preloader">
+			<img src="img/logo-white.svg" alt="Поляна" class="preloader__logo">
+	</div>
+	<header class="header">
+		<div class="header-top">
+			<div class="container">
+				<div class="row align-items-center justify-content-between flex-nowrap">
+					
+					<div class="col-auto d-flex align-items-center header-top__left">
+						<a href="/" class="header-logo">
+							<img src="img/logo.svg" alt="Сеть кафе Поляна">
+						</a>
+						<div class="header-descriptor d-none d-xl-block">
+							Сеть кафе и кулинарий с доставкой<br>
+							на дом в городе Усть-Каменогорске
+						</div>
+					</div>
+					
+					<div class="col-auto d-flex align-items-center header-top__right">
+						<div class="d-none d-xl-flex align-items-center gap-3">
+							<div class="header-contacts-wrapper text-end">
+								<div class="header-contacts">
+									<div class="header-contacts__label">
+										Контакты 
+										<svg class="icon-arrow ms-1" width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+											<path d="M1 1L5 5L9 1" stroke="#38424B" stroke-opacity="0.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+										</svg>
+									</div>
+									<a href="tel:+77057529999" class="header-contacts__phone">+7 (705) 752-99-99</a>
+								</div>
+								
+								<div class="contacts-dropdown text-start">
+									<div class="contacts-dropdown__item">
+										<div class="contacts-dropdown__title">Центральный офис</div>
+										<a href="tel:87232492299" class="contacts-dropdown__phone">8 (7232) 492-299</a>
+									</div>
+									<div class="contacts-dropdown__item">
+										<div class="contacts-dropdown__title">Кафе<br>Ул. Лермонтова, 50/1</div>
+										<a href="tel:87057354999" class="contacts-dropdown__phone">8 (705) 735-49-99</a>
+									</div>
+									<div class="contacts-dropdown__item">
+										<div class="contacts-dropdown__title">Кафе<br>Проспект Ауэзова, 22</div>
+										<a href="tel:87710959999" class="contacts-dropdown__phone">8 (771) 095-99-99</a>
+									</div>
+									<div class="contacts-dropdown__item">
+										<div class="contacts-dropdown__title">Кафе<br>Проспект К.Сатпаева, 60/2</div>
+										<a href="tel:87713021111" class="contacts-dropdown__phone">8 (771) 302-11-11</a>
+									</div>
+								</div>
+							</div>
+							
+							<a href="#" class="btn btn-delivery">
+								Доставка
+								<img src="img/icon-truck.svg" alt="" width="24" height="24" class="ms-2">
+							</a>
+						</div>
+						
+						<div class="mobile-actions d-flex d-xl-none gap-2">
+							<a href="tel:+77057529999" class="mobile-btn" aria-label="Позвонить">
+								<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+							</a>
+							
+							<a href="#app-link" class="mobile-btn" aria-label="Доставка">
+								<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+							</a>
+							
+							<button class="mobile-btn" aria-label="Открыть меню" id="burger-btn">
+								<svg class="burger-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+								<svg class="close-icon d-none" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+							</button>
+						</div>
+						
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		<div class="menu-backdrop" id="menu-backdrop"></div>
+		
+		<div class="mobile-menu d-xl-none" id="mobile-menu">
+			<div class="container">
+				<div class="mobile-menu__descriptor">
+					Сеть кафе и кулинарий с доставкой<br>на дом в городе Усть-Каменогорске
+				</div>
+				<nav class="mobile-menu__nav container">
+					<a href="#" class="mobile-menu__link active">Главная</a>
+					<a href="#" class="mobile-menu__link">Точки продаж</a>
+					<a href="#" class="mobile-menu__link">Корпоративное питание</a>
+					<a href="#" class="mobile-menu__link">Банкетный зал</a>
+					<a href="#" class="mobile-menu__link">Кейтеринг</a>
+					<a href="#" class="mobile-menu__link">Вакансии</a>
+					<a href="#" class="mobile-menu__link">Контакты</a>
+				</nav>
+				<div class="mobile-menu__addresses">
+					<div class="mobile-menu__addresses-label">Наши адреса:</div>
+					<div class="mobile-menu__address-item">ул. Лермонтова 50/1</div>
+					<div class="mobile-menu__address-item">пр. Ауэзова 22</div>
+				</div>
+			</div>
+		</div>
+		
+		<nav class="header-nav">
+			<div class="container">
+				<ul class="header-nav__list">
+					<li class="header-nav__item"><a href="#" class="header-nav__link active">Главная</a></li>
+					<li class="header-nav__item"><a href="#" class="header-nav__link">Точки продаж</a></li>
+					<li class="header-nav__item"><a href="#" class="header-nav__link">Корпоративное питание</a></li>
+					<li class="header-nav__item"><a href="#" class="header-nav__link">Кейтеринг</a></li>
+					<li class="header-nav__item"><a href="#" class="header-nav__link">Вакансии</a></li>
+					<li class="header-nav__item"><a href="#" class="header-nav__link">Контакты</a></li>
+				</ul>
+			</div>
+		</nav>
+	</header>
+
+	<section class="hero">
+		<div class="hero__food-layer">
+			<img src="img/hero-food.png" alt="Ассортимент блюд" class="hero__food-img">
+		</div>
+
+		<div class="container hero__container">
+			<div class="hero__text-layer">
+				<div class="hero__title-wrapper">
+					<div class="hero__subtitle">в городе Усть-Каменогорске</div>
+					<h1 class="hero__title">СЕТЬ КАФЕ ПОЛЯНА</h1>
+				</div>
+			</div>
+
+			<div class="hero__delivery-card">
+				<div class="hero__delivery-content">
+					<p class="hero__delivery-text">Заказывайте еду<br>в любую точку города!</p>
+					<a href="#" class="btn btn-delivery">Заказать сейчас</a>
+				</div>
+				<div class="hero__delivery-image">
+					<img src="img/hero-courier.jpg" alt="Курьер" class="hero__courier-img">
+				</div>
+			</div>
+		</div>
+	</section>
+	<!-- <div class="marquee text-center">
+		<div class="marquee__inner">
+			<span>СВЕЖАЯ ВЫПЕЧКА • ДОСТАВКА НА ДОМ • КЕЙТЕРИНГ • КОРПОРАТИВНОЕ ПИТАНИЕ • </span>
+			<span>СВЕЖАЯ ВЫПЕЧКА • ДОСТАВКА НА ДОМ • КЕЙТЕРИНГ • КОРПОРАТИВНОЕ ПИТАНИЕ • </span>
+			<span>СВЕЖАЯ ВЫПЕЧКА • ДОСТАВКА НА ДОМ • КЕЙТЕРИНГ • КОРПОРАТИВНОЕ ПИТАНИЕ • </span>
+		</div>
+	</div> -->
+	<section class="about section-animate">
+		<div class="about__bg">
+			<img src="img/about-bg.png" alt="Сет кафе Поляна">
+		</div>
+
+		<div class="container about__container">
+			<div class="row justify-content-center text-center">
+				<div class="col-lg-10 col-xl-8">
+					<h2 class="h2">Добро пожаловать</h2>
+					<div class="about__subtitle">
+						«Поляна» - это кафе-кулинария в Усть-Каменогорске, куда приходят за простой и понятной едой, как дома
+					</div>
+					<div class="about__text">
+						<p>Мы готовим из привычных ингредиентов, внимательно относимся к вкусу и делаем<br>так, чтобы к нам хотелось возвращаться</p>
+						<p>У нас можно спокойно позавтракать, пообедать, взять еду с собой или заказать что-то к семейному столу. В меню - свежая выпечка, горячие блюда, салаты и десерты. Мы стараемся, чтобы еда была не только вкусной, но и честной - без лишних усложнений и показной моды</p>
+					</div>
+				</div>
+			</div>
+
+			<div class="row text-center justify-content-center about__stats">
+				<div class="col-sm-4 col-md-3 about__stat-item">
+					<div class="about__stat-num"><span class="counter" data-target="100">0</span></div>
+					<div class="about__stat-label">Вместительность кафе</div>
+				</div>
+				<div class="col-sm-4 col-md-3 about__stat-item">
+					<div class="about__stat-num"><span class="counter" data-target="25">0</span></div>
+					<div class="about__stat-label">Точек продаж в торговых<br> центрах города</div>
+				</div>
+				<div class="col-sm-4 col-md-3 about__stat-item">
+					<div class="about__stat-num"><span class="counter" data-target="8">0</span>+ лет</div>
+					<div class="about__stat-label">Работаем для вас</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="assortment section-animate">
+		<div class="container text-center">
+			<h2 class="h2 line">Ассортимент</h2>
+			<div class="row justify-content-center">
+				<div class="col-lg-8">
+					<p class="assortment__text">
+						Наша сеть кафе-кулинарий «Поляна» предлагает готовые блюда, свежую выпечку и домашнюю кулинарию на каждый день. В точках продаж можно быстро взять еду с собой или пообедать на месте, выбрав привычные и сезонные позиции
+					</p>
+				</div>
+			</div>
+			<a href="#app-link" class="btn btn-delivery assortment__btn">Посмотреть меню</a>
+		</div>
+
+		<div class="swiper assortment-swiper">
+			<div class="swiper-wrapper">
+				
+				<div class="swiper-slide assortment-card">
+					<img src="img/assort-1.jpg" alt="Блюдо" class="assortment-card__img">
+					<div class="assortment-card__overlay"></div>
+					<div class="assortment-card__content">
+						<h3 class="assortment-card__title">Название блюда</h3>
+						<button class="assortment-card__btn" data-modal-target="#modal-assortment">Об ассортименте</button>
+					</div>
+				</div>
+
+				<div class="swiper-slide assortment-card">
+					<img src="img/assort-2.jpg" alt="Блюдо" class="assortment-card__img">
+					<div class="assortment-card__overlay"></div>
+					<div class="assortment-card__content">
+						<h3 class="assortment-card__title">Свежая выпечка</h3>
+						<button class="assortment-card__btn" data-modal-target="#modal-assortment">Об ассортименте</button>
+					</div>
+				</div>
+
+				<div class="swiper-slide assortment-card">
+					<img src="img/assort-3.jpg" alt="Блюдо" class="assortment-card__img">
+					<div class="assortment-card__overlay"></div>
+					<div class="assortment-card__content">
+						<h3 class="assortment-card__title">Горячие обеды</h3>
+						<button class="assortment-card__btn" data-modal-target="#modal-assortment">Об ассортименте</button>
+					</div>
+				</div>
+
+				<div class="swiper-slide assortment-card">
+					<img src="img/assort-3.jpg" alt="Блюдо" class="assortment-card__img">
+					<div class="assortment-card__overlay"></div>
+					<div class="assortment-card__content">
+						<h3 class="assortment-card__title">Горячие обеды</h3>
+						<button class="assortment-card__btn" data-modal-target="#modal-assortment">Об ассортименте</button>
+					</div>
+				</div>
+
+				<div class="swiper-slide assortment-card">
+					<img src="img/assort-3.jpg" alt="Блюдо" class="assortment-card__img">
+					<div class="assortment-card__overlay"></div>
+					<div class="assortment-card__content">
+						<h3 class="assortment-card__title">Горячие обеды</h3>
+						<button class="assortment-card__btn" data-modal-target="#modal-assortment">Об ассортименте</button>
+					</div>
+				</div>
+				
+			</div>
+		</div>
+
+		<div class="modal-overlay" id="modal-assortment">
+			<div class="modal-content modal-content--large">
+				
+				<button class="modal-close modal-close--white" aria-label="Закрыть">&times;</button>
+
+				<div class="modal-header-hero">
+					<img src="img/assort-1.jpg" alt="Обеды" class="modal-header-bg">
+					<div class="modal-header-overlay"></div>
+					<div class="modal-header-inner">
+						<div class="modal-header-text">
+							<div class="modal-category">Обеды</div>
+							<h3 class="modal-title">Отбивная куриная с помидорами и сыром</h3>
+							<p class="modal-desc">Обеды на каждый день для дневного приёма пищи.<br>В меню представлены горячие блюда, гарниры и салаты, приготовленные из свежих ингредиентов.<br>Подходит для обеда в заведении или навынос.</p>
+						</div>
+						<div class="modal-header-action">
+							<button class="btn btn-white modal-order-btn">
+								Сделать заказ
+								<svg class="ms-2" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+							</button>
+						</div>
+					</div>
+				</div>
+
+				<div class="modal-body-content">
+					<div class="modal-body-bg" style="background-image: url('img/pattern-veg.png');"></div>
+					
+					<div class="modal-body-inner position-relative z-1">
+						<h4 class="modal-section-title">Вторые блюда. с 09:00 до 20:30</h4>
+						
+						<div class="modal-menu-list">
+							
+							<div class="modal-menu-item">
+								<div class="modal-item-info">
+									<div class="modal-item-name">Комбо плов</div>
+									<div class="modal-item-desc">Плов 975гр Салат Ачичук 3 порции (томаты свежие , лук репчатый , укроп зелень, масло растительно , соль). Лепешка по-уйгурски 2 шт</div>
+								</div>
+								<div class="modal-item-action">
+									<div class="modal-item-price">6 900 ₸</div>
+									<button class="modal-cart-btn">
+										<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38424B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+									</button>
+								</div>
+							</div>
+
+							<div class="modal-menu-item">
+								<div class="modal-item-info">
+									<div class="modal-item-name">Манты из говядины с луком 3 шт</div>
+									<div class="modal-item-desc">Говяжий фарш, лук, соль, перец. Цена за 3 шт 180 г</div>
+								</div>
+								<div class="modal-item-action">
+									<div class="modal-item-price">1 140 ₸</div>
+									<button class="modal-cart-btn">
+										<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38424B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+									</button>
+								</div>
+							</div>
+
+							<div class="modal-menu-item">
+								<div class="modal-item-info">
+									<div class="modal-item-name">Манты из говядины с луком 5 шт</div>
+									<div class="modal-item-desc">Фарш говяжий, лук, соль, перец. Цена за 5 шт 300 г</div>
+								</div>
+								<div class="modal-item-action">
+									<div class="modal-item-price">1 900 ₸</div>
+									<button class="modal-cart-btn">
+										<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38424B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+									</button>
+								</div>
+							</div>
+
+						</div>
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</section>
+
+	<section class="services section-animate">
+		<div class="container">
+			<div class="services__box">
+				<div class="row gx-4 services__row">
+					<div class="col-md-6 mb-4 mb-md-0">
+						<a href="#catering" class="service-card">
+							<img src="img/catering.jpg" alt="Кейтеринг" class="service-card__img">
+							<div class="service-card__overlay"></div>
+							<div class="service-card__content">
+								<h3 class="service-card__title">Кейтеринг</h3>
+								<p class="service-card__text">Также мы занимаемся проведением банкетов и выездных мероприятий: готовим меню под формат события, обеспечиваем доставку, сервировку и обслуживание. Подходим как для камерных встреч, так и для крупных мероприятий.</p>
+							</div>
+						</a>
+					</div>
+					<div class="col-md-6">
+						<a href="#conference" class="service-card">
+							<img src="img/conference.jpg" alt="Конференц зал" class="service-card__img">
+							<div class="service-card__overlay"></div>
+							<div class="service-card__content">
+								<h3 class="service-card__title">Конференц зал</h3>
+								<p class="service-card__text">Зал сочетает в себе функциональность, комфорт и сдержанную эстетику, создавая благоприятную атмосферу для продуктивной работы и общения. Пространство легко трансформируется под формат вашего мероприятия — от камерных переговоров до масштабных деловых событий.</p>
+							</div>
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="app-promo section-animate">
+		<div class="container">
+			<div class="app-promo__box">
+				<div class="app-promo__overlay"></div>
+				<div class="row position-relative z-1 h-100 align-items-center">
+					<div class="col-lg-12 col-xl-12 app-promo__content">
+						<div class="app-promo__subtitle">Всегда под рукой</div>
+						<h2 class="app-promo__title">Сделайте доставку домой<br>прямо сейчас!</h2>
+						<p class="app-promo__text">Скачивайте наше приложение или заказывайте через сайт</p>
+						
+						<a href="#" class="btn btn-delivery">
+							Заказать доставку
+							<img src="img/icon-truck.svg" alt="" width="24" height="24" class="ms-2">
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="locations section-animate">
+		<div class="locations__bg">
+			<img src="img/about-bg.png" alt="Фон">
+		</div>
+
+		<div class="container position-relative z-1">
+			<div class="text-center">
+				<h2 class="h2 line">Точки продаж</h2>
+				<p class="locations__text">
+					Уютные пространства с готовой едой и свежей выпечкой, где можно быстро взять обед с собой или спокойно поесть на месте.<br>
+					В ассортименте – домашняя кулинария, блюда на каждый день и сезонные позиции.
+				</p>
+			</div>
+
+			<div class="locations__tabs-wrapper">
+				<div class="locations__tabs">
+					<button class="locations__tab active" data-target="cafe">Кафе</button>
+					<button class="locations__tab" data-target="points">Точки продаж</button>
+					<button class="locations__tab" data-target="culinary">Кулинария</button>
+					<button class="locations__tab" data-target="office">Офис</button>
+				</div>
+			</div>
+
+			<div class="locations__content">
+				<div class="locations__content-wrapper">
+					<div class="locations__pane active" id="pane-cafe">
+						<div class="row">
+							<div class="col-md-4 locations__info-col">
+								<div class="locations__info-item">
+									<span class="locations__label">Адрес</span>
+									<span class="locations__value">Ул. Лермонтова, 50/1</span>
+								</div>
+								<div class="locations__info-item">
+									<span class="locations__label">Контакты</span>
+									<a href="tel:87057354999" class="locations__value">8 (705) 735-49-99</a>
+								</div>
+								<div class="locations__info-item">
+									<span class="locations__label">График работы</span>
+									<span class="locations__value">Пн - Пт 07:30–21:30<br>Суббота 08:00–21:30<br>Воскресенье 09:00–21:30</span>
+								</div>
+							</div>
+							<div class="col-md-4 locations__info-col">
+								<div class="locations__info-item">
+									<span class="locations__label">Адрес</span>
+									<span class="locations__value">Проспект Ауэзова, 22</span>
+								</div>
+								<div class="locations__info-item">
+									<span class="locations__label">Контакты</span>
+									<a href="tel:87710959999" class="locations__value">8 (771) 095-99-99</a>
+								</div>
+								<div class="locations__info-item">
+									<span class="locations__label">График работы</span>
+									<span class="locations__value">Пн - Пт 07:30–21:30<br>Суббота 08:00–21:30<br>Воскресенье 09:00–21:30</span>
+								</div>
+							</div>
+							<div class="col-md-4 locations__info-col">
+								<div class="locations__info-item">
+									<span class="locations__label">Адрес</span>
+									<span class="locations__value">Проспект К.Сатпаева, 60/2</span>
+								</div>
+								<div class="locations__info-item">
+									<span class="locations__label">Контакты</span>
+									<a href="tel:87713021111" class="locations__value">8 (771) 302-11-11</a>
+								</div>
+								<div class="locations__info-item">
+									<span class="locations__label">График работы</span>
+									<span class="locations__value">Пн - Пт 07:30–21:30<br>Суббота 08:00–21:30<br>Воскресенье 09:00–21:30</span>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="locations__pane" id="pane-points">
+						<div class="row">
+							<div class="col-md-4 locations__info-col">
+								<div class="locations__info-item">
+									<span class="locations__label">Адрес</span>
+									<span class="locations__value">Проспект Ауэзова, 13 (Ауэзовский павильон)</span>
+								</div>
+							</div>
+							<div class="col-md-4 locations__info-col">
+								<div class="locations__info-item">
+									<span class="locations__label">Адрес</span>
+									<span class="locations__value">Ул. Оралхан Бокей, 13/1, 1 этаж (ТД Достык)</span>
+								</div>
+							</div>
+							<div class="col-md-4 locations__info-col">
+								<div class="locations__info-item">
+									<span class="locations__label">Адрес</span>
+									<span class="locations__value">Ул. Кабанбай Батыра, 142, 1 этаж (ТД Алем)</span>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="locations__pane" id="pane-culinary">
+						<div class="row">
+							<div class="col-md-12 locations__info-col text-center">
+								<div class="locations__info-item justify-content-center">
+									<span class="locations__label">Адрес</span>
+									<span class="locations__value">ул. Лермонтова, 50/1, 1 этаж</span>
+								</div>
+								<div class="locations__info-item justify-content-center">
+									<span class="locations__label">Контакты</span>
+									<a href="tel:+77057958880" class="locations__value">+7 (705) 795-88-80</a>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="locations__pane" id="pane-office">
+						<div class="row">
+							<div class="col-md-12 locations__info-col text-center">
+								<div class="locations__info-item justify-content-center">
+									<span class="locations__label">Адрес</span>
+									<span class="locations__value">г. Усть-Каменогорск, Ул. Лермонтова, 50/1</span>
+								</div>
+								<div class="locations__info-item justify-content-center">
+									<span class="locations__label">Контакты</span>
+									<a href="tel:87232492299" class="locations__value">8 (7232) 492-299</a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="locations__map-wrapper">
+				<div id="yandex-map" class="locations__map"></div>
+			</div>
+
+		</div>
+	</section>
+
+	<footer class="footer">
+		<div class="footer__main section-animate">
+			<div class="container">
+				
+				<div class="row align-items-center footer__header">
+					<div class="col-md-3 mb-3 mb-md-0">
+						<a href="/">
+							<img src="img/logo-white.svg" alt="Поляна" class="footer__logo">
+						</a>
+					</div>
+					<div class="col-md-9 d-none d-lg-block">
+						<nav class="footer__nav d-flex justify-content-md-end flex-wrap gap-3 gap-lg-4">
+							<a href="#">Сеть кафе</a>
+							<a href="#">Корпоративное питание</a>
+							<a href="#">Кейтеринг</a>
+							<a href="#">Вакансии</a>
+							<a href="#">Контакты</a>
+						</nav>
+					</div>
+				</div>
+
+				<div class="row footer__content">
+					
+					<div class="col-lg-3 col-md-6 mb-5 mb-lg-0">
+						<div class="footer__desc-title">Сеть кафе и кулинарий с доставкой на дом в городе Усть-Каменогорске</div>
+						<div class="footer__desc-text">свежая выпечка и домашняя кухня<br>на каждый день</div>
+						<a href="#" class="btn btn-white w-100 justify-content-center mt-4 gap-2">
+							Заказать доставку
+							<img src="img/icon-truck-red.svg" alt="" width="20" height="20" class="ms-2">
+						</a>
+					</div>
+
+					<div class="col-lg-4 col-md-6 mb-5 mb-lg-0">
+						<div class="footer__block-title">Наши адреса:</div>
+						<div class="row">
+							<div class="col-12 col-sm-6 mb-4 mb-sm-0">
+								<div class="footer__address">ул. Лермонтова 50/1</div>
+								<div class="footer__contact-group">
+									<div class="footer__contact-label">Кулинария:</div>
+									<a href="tel:+77057958880" class="footer__contact-link">+7 (705) 795 8880</a>
+								</div>
+								<div class="footer__contact-group">
+									<div class="footer__contact-label">Кафе:</div>
+									<a href="tel:+77057354999" class="footer__contact-link">+7 (705) 735 4999</a>
+								</div>
+							</div>
+							<div class="col-12 col-sm-6">
+								<div class="footer__address">пр. Ауэзова 22</div>
+								<div class="footer__contact-group">
+									<div class="footer__contact-label">Кафе и кулинария:</div>
+									<a href="tel:+77710959999" class="footer__contact-link">+7 (771) 095 9999</a>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-lg-2 col-md-6 mb-5 mb-lg-0">
+						<div class="footer__block-title">Подписывайтесь<br>на наши социальные сети</div>
+						<div class="footer__socials d-flex gap-3 mt-3">
+							<a href="#" class="footer__social-link"><img src="img/icon-inst.svg" alt="Instagram"></a>
+							<a href="#" class="footer__social-link"><img src="img/icon-wa.svg" alt="WhatsApp"></a>
+						</div>
+					</div>
+
+					<div class="col-lg-3 col-md-6">
+						<div class="footer__block-title">Скачивайте приложение<br>для доставки</div>
+						<div class="footer__apps d-flex flex-row flex-md-column gap-3 mt-3">
+							<a href="#" class="flex-fill">
+								<picture>
+									<source media="(max-width: 767px)" srcset="img/app-google-mob.svg">
+									<img src="img/app-google.svg" alt="Google Play" class="w-100 h-auto">
+								</picture>
+							</a>
+							<a href="#" class="flex-fill">
+								<picture>
+									<source media="(max-width: 767px)" srcset="img/app-apple-mob.svg">
+									<img src="img/app-apple.svg" alt="App Store" class="w-100 h-auto">
+								</picture>
+							</a>
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+
+		<div class="footer__banner section-animate">
+			<img src="img/footer-bg.jpg" alt="Блюда" class="footer__banner-bg">
+			<div class="footer__banner-overlay"></div>
+			<div class="container h-100 position-relative z-1 d-flex align-items-center justify-content-center">
+				<div class="footer__giant-wrapper">
+					<div class="footer__giant-text">
+						СЕТЬ КАФЕ <img src="img/logo-flower.svg" alt="*" class="footer__giant-icon"> ПОЛЯНА
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="footer__bottom">
+			<div class="container">
+				<div class="row">
+					<div class="col-md-6 text-start mb-3 mb-md-0">
+						2026© Поляна. Все права защищены
+					</div>
+					<div class="col-md-6 text-start text-md-end">
+						Дизайн и разработка PAVLENKO WEB
+					</div>
+				</div>
+			</div>
+		</div>
+	</footer>
+</body>
+</html>
